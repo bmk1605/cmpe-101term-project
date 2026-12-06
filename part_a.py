@@ -14,4 +14,38 @@ for i in range(0,l) :
         if section[j]==";":
             catalog[section[:j]] = section[j+1:]
             break
+
+  with open ("students.txt") as f:
+    students_lines = f.read().splitlines()
+
+students = {} #keyleri "student id'ler" (int değil STR!!) valueleri sırasıyla
+              # ";" ile ayrılmış "completed_courses;max_credits"
+              #değerleri. aşağıdaki for döngüsü ile oluşturuldu
+
+for i in range(0,len(students_lines)):
+    student = students_lines[i]
+    for j in range(0,len(student)):
+        if student[j]==";":
+            students[student[:j]] = student[j+1:]
+            break
+        
+
+#def same_course(studentID,lecture):
+        
     
+def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
+                                  ###(STR) OLARAK GİR
+    k = students.get(studentID)
+    k = k.split(";")
+    completed_courses = k[0]
+    if lecture in completed_courses:
+        return True
+    return False   
+
+#def prereq(student):
+    
+    
+#def conflict(student):
+    
+    
+#def credit_limit(student):  
