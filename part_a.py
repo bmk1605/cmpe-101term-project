@@ -14,6 +14,7 @@ def catalog_dict():
                 catalog[section[:j]] = section[j+1:]
                 break
     return catalog
+
 def students_dict():    
     with open ("students.txt") as f:
         students_lines = f.read().splitlines()
@@ -31,32 +32,21 @@ def students_dict():
     return students
         
 
-#def same_course(studentID,lecture): #Bunla completed'in farkı ne lan
-    #students = students_dict()
-    #k = students.get(studentID)
-    #k = k.split(";")
-    #k = k[0]
-    #count = 0
-    #for i in range(0,len(lecture)):
-        #if lecture[i]==".":
-            #break
-        #count +=1
-    #lecture = lecture[:count]
-    #for taken_lesson in k:
-        #count = 0
-        #for i in range(0,len(taken_lesson)):
-            #if taken_lesson[i]==".":
-                #break
-            #count += 1
-        #taken_lesson = taken_lesson[:count]
-    #if lecture in k:
-        #return False
-    #return True
-        
+
+def same_course(studentID,lecture): #aynı dersin farklı sectionuna kaydolmaya çalışınca false
+    
+    enrolled_courses = schedules.get(studentID)
+    for course in enrolled_courses:
+        course = course.split(".")
+        course = course[0]
+    lecture = lecture.split(".")
+    lecture = lecture[0]
+    if lecture in enrolled_courses:
+        return False
+    return True
     
 def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
-                                  ###(STR) OLARAK GİR
-                                  ###Ders önceden tamamlandıysa false returnler
+                                  ###(STR) OLARAK GİR. Ders önceden tamamlandıysa false returnler
     students = students_dict()
     k = students.get(studentID)
     k = k.split(";")
@@ -91,10 +81,8 @@ def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
         return True
     return False
     
-
 #def conflict(student):
-    
-    
+        
 def credit_limit(studentID,lecture):  #kredi limiti aşılırsa false returnler
     catalog = catalog_dict()
     students = students_dict()
