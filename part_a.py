@@ -34,29 +34,41 @@ def students_dict():
     
 def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
                                   ###(STR) OLARAK GİR
+                                  ###Ders önceden tamamlandıysa false returnler
     students = students_dict()
     k = students.get(studentID)
     k = k.split(";")
+    count = 0
+    for i in range(0,len(lecture)):
+        if lecture[i]==".":
+            break
+        count +=1
+    lecture = lecture[:count]
     completed_courses = k[0]
     if lecture in completed_courses:
-        return True
-    return False   
+        return False
+    return True   
 
 def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
+                                #Öğrenci önkoşulları tamamlamadısya false returnler
     students = students_dict()
     k = catalog.get(lecture)
     k = k.split(";")
     pre = k[3]
+    if pre=="-":
+        return True
     pre = pre.split(",")
     comp = students.get(studentID)
     comp = comp.split(";")
     completed_courses = comp[0]
+    if completed_courses=="-":
+        return False
     completed_courses = completed_courses.split(",")
     if set(pre) <= set(completed_courses):
         return True
     return False
     
-    
+
 #def conflict(student):
     
     
