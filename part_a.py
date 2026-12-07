@@ -15,7 +15,7 @@ for i in range(0,l) :
             catalog[section[:j]] = section[j+1:]
             break
 
-  with open ("students.txt") as f:
+with open ("students.txt") as f:
     students_lines = f.read().splitlines()
 
 students = {} #keyleri "student id'ler" (int değil STR!!) valueleri sırasıyla
@@ -42,7 +42,19 @@ def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
         return True
     return False   
 
-#def prereq(student):
+def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
+    k = catalog.get(lecture)
+    k = k.split(";")
+    pre = k[3]
+    pre = pre.split(",")
+    comp = students.get(studentID)
+    comp = comp.split(";")
+    completed_courses = comp[0]
+    completed_courses = completed_courses.split(",")
+    if set(pre) <= set(completed_courses):
+        return True
+    return False
+    
     
     
 #def conflict(student):
