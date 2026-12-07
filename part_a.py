@@ -95,4 +95,22 @@ def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
 #def conflict(student):
     
     
-#def credit_limit(student): 
+def credit_limit(studentID,lecture):  #kredi limiti aşılırsa false returnler
+    catalog = catalog_dict()
+    students = students_dict()
+    lessons = schedules.get(studentID)
+    total_credit = 0
+    for lesson in lessons:
+        credit = catalog.get(lesson)
+        credit = credit.split(";")
+        credit = int(credit[0])
+        total_credit += credit
+    credit_limit = students.get(studentID)
+    credit_limit = credit_limit.split(";")
+    credit_limit = int(credit_limit[1])
+    lectures_credit = catalog.get(lecture)
+    lectures_credit = lectures_credit.split(";")
+    lectures_credit = int(lectures_credit[1])
+    if lectures_credit + total_credit > credit_limit:
+        return False
+    return True
