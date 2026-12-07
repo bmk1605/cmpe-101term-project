@@ -1,33 +1,32 @@
 with open ("catalog.txt") as f:
     catalog_lines = f.read().splitlines()
-
-l = len(catalog_lines)
             
 catalog = {} #keyleri "ders section adları", valueleri
              #sırasıyla ";" ile ayrılmış o dersin "credits;
              #quota;hours;prerequisites" değerleri. aşağıdaki
              #for döngüsü ile oluşturuldu
 
-for i in range(0,l) :
+for i in range(0,len(catalog_lines)) :
     section = catalog_lines[i]
     for j in range(0,len(section)):
         if section[j]==";":
             catalog[section[:j]] = section[j+1:]
             break
+def students_dict():    
+    with open ("students.txt") as f:
+        students_lines = f.read().splitlines()
+ 
+    students = {} #keyleri "student id'ler" (int değil STR!!) valueleri sırasıyla
+                  # ";" ile ayrılmış "completed_courses;max_credits"
+                  #değerleri. aşağıdaki for döngüsü ile oluşturuldu
 
-with open ("students.txt") as f:
-    students_lines = f.read().splitlines()
-
-students = {} #keyleri "student id'ler" (int değil STR!!) valueleri sırasıyla
-              # ";" ile ayrılmış "completed_courses;max_credits"
-              #değerleri. aşağıdaki for döngüsü ile oluşturuldu
-
-for i in range(0,len(students_lines)):
-    student = students_lines[i]
-    for j in range(0,len(student)):
-        if student[j]==";":
-            students[student[:j]] = student[j+1:]
-            break
+    for i in range(0,len(students_lines)):
+        student = students_lines[i]
+        for j in range(0,len(student)):
+            if student[j]==";":
+                students[student[:j]] = student[j+1:]
+                break
+    return students
         
 
 #def same_course(studentID,lecture):
@@ -35,6 +34,7 @@ for i in range(0,len(students_lines)):
     
 def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
                                   ###(STR) OLARAK GİR
+    students = students_dict()
     k = students.get(studentID)
     k = k.split(";")
     completed_courses = k[0]
@@ -43,6 +43,7 @@ def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
     return False   
 
 def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
+    students = students_dict()
     k = catalog.get(lecture)
     k = k.split(";")
     pre = k[3]
@@ -56,8 +57,7 @@ def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
     return False
     
     
-    
 #def conflict(student):
     
     
-#def credit_limit(student):  
+#def credit_limit(student): 
