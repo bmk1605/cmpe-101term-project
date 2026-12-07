@@ -1,17 +1,19 @@
-with open ("catalog.txt") as f:
-    catalog_lines = f.read().splitlines()
-            
-catalog = {} #keyleri "ders section adları", valueleri
-             #sırasıyla ";" ile ayrılmış o dersin "credits;
-             #quota;hours;prerequisites" değerleri. aşağıdaki
-             #for döngüsü ile oluşturuldu
+def catalog_dict():
+    with open ("catalog.txt") as f:
+        catalog_lines = f.read().splitlines()
+                
+    catalog = {} #keyleri "ders section adları", valueleri
+                 #sırasıyla ";" ile ayrılmış o dersin "credits;
+                 #quota;hours;prerequisites" değerleri. aşağıdaki
+                 #for döngüsü ile oluşturuldu
 
-for i in range(0,len(catalog_lines)) :
-    section = catalog_lines[i]
-    for j in range(0,len(section)):
-        if section[j]==";":
-            catalog[section[:j]] = section[j+1:]
-            break
+    for i in range(0,len(catalog_lines)) :
+        section = catalog_lines[i]
+        for j in range(0,len(section)):
+            if section[j]==";":
+                catalog[section[:j]] = section[j+1:]
+                break
+    return catalog
 def students_dict():    
     with open ("students.txt") as f:
         students_lines = f.read().splitlines()
@@ -29,7 +31,27 @@ def students_dict():
     return students
         
 
-#def same_course(studentID,lecture):
+#def same_course(studentID,lecture): #Bunla completed'in farkı ne lan
+    #students = students_dict()
+    #k = students.get(studentID)
+    #k = k.split(";")
+    #k = k[0]
+    #count = 0
+    #for i in range(0,len(lecture)):
+        #if lecture[i]==".":
+            #break
+        #count +=1
+    #lecture = lecture[:count]
+    #for taken_lesson in k:
+        #count = 0
+        #for i in range(0,len(taken_lesson)):
+            #if taken_lesson[i]==".":
+                #break
+            #count += 1
+        #taken_lesson = taken_lesson[:count]
+    #if lecture in k:
+        #return False
+    #return True
         
     
 def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
@@ -51,6 +73,7 @@ def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
 
 def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
                                 #Öğrenci önkoşulları tamamlamadısya false returnler
+    catalog = catalog_dict()
     students = students_dict()
     k = catalog.get(lecture)
     k = k.split(";")
