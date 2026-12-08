@@ -81,7 +81,7 @@ def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
         return True
     return False
     
-def conflict(studentID,lecture):
+def conflict(studentID,lecture):   ###conflict varsa false
     catalog = catalog_dict()
     lessons = schedules.get(studentID)
     program = []
@@ -96,9 +96,21 @@ def conflict(studentID,lecture):
     lecture = lecture.split(";")
     lecture_hours = lecture[2]
     lecture_hours = lecture_hours.split(",")
+    if len(hour_organiser(program) & hour_organiser(lecture_hours)) > 0:
+        return False
+    return True
     ####önceden alınan kursların saatleri "program", alınmak istenen
     ####dersin saatleri ise "lecture_hours" listesinde toplandı
-        
+    
+def hour_organiser(liste): ####conflict için yardımcı fonksiyon
+    saatler = set()
+    for saat in liste:
+        start = int(saat[4:6])
+        end = int(saat[10:12])
+        for i in range(start,end+1):
+            saatler.add(saat[0:3] + str(i))
+    return saatler
+         
 def credit_limit(studentID,lecture):  #kredi limiti aşılırsa false returnler
     catalog = catalog_dict()
     students = students_dict()
