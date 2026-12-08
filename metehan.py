@@ -1,7 +1,7 @@
 students=students_dict()
 catalog=catalog_dict()
 ##roster derse student eklenir
-##schedule studenta ders eklenir
+##schedules studenta ders eklenir
 def checkid(student):
     #id kontrolü
     students=students_dict()
@@ -30,17 +30,9 @@ def empty_roster():
     return roster
 
 def checkenrolled(student,course):#kayıtlıysa true
-    checklist={}
-    y=course.split(".")
-    course=y[0]
-    #scheduledaki sectionlı dersleri alıp düz sadece dersli yapar sonra kontrol eder
-    #cmpe101.01 ==> cmpe101,01
-    for section in schedules[student]:
-        x=section.split(".")
-        checklist.add(x[0])
-    if course in checklist:
-        return True
-    return False
+    if course in schedules[student]:
+        return False
+    return True
         
 def checkfull(course):
     #kurs dolu mu boş mu bakar
@@ -48,11 +40,57 @@ def checkfull(course):
     ozellik=catalog[course].split(";")
     kota=ozellik[1]
     if len(roster[course])==int(kota):
-        return True
-    return False
+        return False
+    return True
         
-        
-        
+def add(student,course):
+    schedules[student].append(course)
+    roster[course].append(student)
+
+def drop(student,course):
+    schedules[student].remove(course)
+    roster[course].remove(student)
+
+def print_roster(course):# two spaces ver altta
+    catalog=catalog_dict()
+    ozellik=catalog[course].split(";")
+    kota=ozellik[1]
+    print(f"{len(roster[course])}/{int(kota)} enrolled")
+    if len(roster[course])!=0:
+        for student in roster[course]:
+            print(f"  {student}")
+
+def print_schedule(student):
+    #!!!!!! bmkdan credit miktarı alıncak
+    catalog = catalog_dict()
+    students = students_dict()
+    lessons = schedules.get(studentID)
+    total_credit = 0
+    for lesson in lessons:
+        credit = catalog.get(lesson)
+        credit = credit.split(";")
+        credit = int(credit[0])
+        total_credit += credit
+    derssayı=len(schedules[student])
+    print(f"{derssayı} sections, {total_credits} credits")
+    if derssayı==0:
+        return
+    
+    sec_hours=[]
+    weekdays={"Mon": 1, "Tue": 2, "Wed": 3, "Thu": 4, "Fri": 5, "Sat": 6, "Sun": 7}
+    for lesson in schedules[student]:
+        hour=(catalog[lesson].split(";"))[2]
+        hour=hour.split()
+        hour[0]=weekdays[hour[0]]
+        hour.append(lesson)
+        ## günün sayı karşılığı ama integer!!!
+        sec_hours.append(hour)
+        # 1, 9:00-10:00, cmpe150
+    sıralı=sorted(sec_hours,key=lambda x:(x[0], x[1]))
+    terswd={1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 7: "Sun"}   
+    for i in sıralı:
+        print(f"  {terswd[i[0]]} {i[1]} {i[2]}")
+    
         
         
         
