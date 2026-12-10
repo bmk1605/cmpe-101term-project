@@ -2,8 +2,8 @@ import sys
 import part_a
 import metehan
 
-schedules=metehan.empty_schedules()
-roster=metehan.empty_roster()
+schedules=part_a.schedules
+roster=metehan.roster
 def add_check(student,course):
     if not metehan.checkid(student):
         return ("REJECT UNKNOWN_STUDENT")
@@ -39,10 +39,12 @@ with open(sys.argv[3]) as c:
         checklist=line.split()
         check=checklist[0]
         student=checklist[1]
+        print(checklist)
         if check=="ADD":
             course=checklist[2]
             if add_check(student,course)=="OK":
                 metehan.add(student,course)
+                #print(roster,metehan.checkfull(course))
                 print("OK")
             else:
                 print(add_check(student,course))
@@ -60,7 +62,7 @@ with open(sys.argv[3]) as c:
             else:
                 print("REJECT UNKNOWN_SECTION")
         elif check=="SCHEDULE":
-            if metehan.checkstudent(student):
+            if metehan.checkid(student):
                 metehan.print_schedule(student)
             else:
                 print("REJECT UNKNOWN_STUDENT")
