@@ -1,3 +1,4 @@
+
 def catalog_dict():
     with open ("catalog.txt") as f:
         catalog_lines = f.read().splitlines()
@@ -31,17 +32,27 @@ def students_dict():
                 break
     return students
         
+def empty_schedules():
+    #boş schedule listeli dcitonary
+    schedules={}
+    students=students_dict()
+    for student in students:
+        schedules[student]=[]
+    return schedules
 
+
+schedules=empty_schedules()
 
 def same_course(studentID,lecture): #aynı dersin farklı sectionuna kaydolmaya çalışınca false
-    
+    checklist=[]
     enrolled_courses = schedules.get(studentID)
     for course in enrolled_courses:
         course = course.split(".")
         course = course[0]
+        checklist.append(course)
     lecture = lecture.split(".")
     lecture = lecture[0]
-    if lecture in enrolled_courses:
+    if lecture in checklist:
         return False
     return True
     
@@ -81,7 +92,17 @@ def prereq(studentID,lecture):  #STUDENTID TIRNAK İÇERİSİNDE GİRİLECEK!
         return True
     return False
     
-def conflict(studentID,lecture):   ###conflict varsa false
+def conflict(studentID,lecture):###conflict varsa false
+#     catalog = catalog_dict()
+#     students = students_dict()
+#     for i in schedules[studentID]:
+#         hours=catalog[i][2].split(",")
+#         for k in range(0,len(hours)):
+#             hours[k]=hours[k].split()
+#             for i in hours[k][1]:
+#                 if i.isdigit:
+                    
+
     catalog = catalog_dict()
     lessons = schedules.get(studentID)
     program = []
@@ -105,9 +126,9 @@ def conflict(studentID,lecture):   ###conflict varsa false
 def hour_organiser(liste): ####conflict için yardımcı fonksiyon
     saatler = set()
     for saat in liste:
-        start = int(saat[4:6])
-        end = int(saat[10:12])
-        for i in range(start,end+1):
+        start = int(saat[4:6]+saat[7:9])
+        end = int(saat[10:12]+saat[13:15])
+        for i in range(start,end):
             saatler.add(saat[0:3] + str(i))
     return saatler
          
@@ -126,7 +147,7 @@ def credit_limit(studentID,lecture):  #kredi limiti aşılırsa false returnler
     limit = int(limit[1])
     lectures_credit = catalog.get(lecture)
     lectures_credit = lectures_credit.split(";")
-    lectures_credit = int(lectures_credit[1])
+    lectures_credit = int(lectures_credit[0])
     if lectures_credit + total_credit > limit:
         return False
     return True
