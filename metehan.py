@@ -1,16 +1,19 @@
-students=students_dict()
-catalog=catalog_dict()
+import part_a
+
+students=part_a.students_dict()
+catalog=part_a.catalog_dict()
+
 ##roster derse student eklenir
 ##schedules studenta ders eklenir
 def checkid(student):
     #id kontrolü
-    students=students_dict()
+    students=part_a.students_dict()
     if student in students:
         return True
     return False
 def checkcourse(course):
     #course kontrolü var mı yok mu
-    catalog=catalog_dict()
+    catalog=part_a.catalog_dict()
     if course in catalog:
         return True
     return False
@@ -18,25 +21,28 @@ def checkcourse(course):
 def empty_schedules():
     #boş schedule listeli dcitonary
     schedules={}
-    students=students_dict()
+    students=part_a.students_dict()
     for student in students:
         schedules[student]=[]
     return schedules
 def empty_roster():
     roster={}
-    catalog=catalog_dict()
+    catalog=part_a.catalog_dict()
     for course in catalog:
         roster[course]=[]
     return roster
 
-def checkenrolled(student,course):#kayıtlıysa true
+schedules=empty_schedules()
+roster=empty_roster()
+
+def checkenrolled(student,course):
     if course in schedules[student]:
         return False
     return True
         
 def checkfull(course):
     #kurs dolu mu boş mu bakar
-    catalog=catalog_dict()
+    catalog=part_a.catalog_dict()
     ozellik=catalog[course].split(";")
     kota=ozellik[1]
     if len(roster[course])==int(kota):
@@ -52,7 +58,7 @@ def drop(student,course):
     roster[course].remove(student)
 
 def print_roster(course):# two spaces ver altta
-    catalog=catalog_dict()
+    catalog=part_a.catalog_dict()
     ozellik=catalog[course].split(";")
     kota=ozellik[1]
     print(f"{len(roster[course])}/{int(kota)} enrolled")
@@ -62,8 +68,8 @@ def print_roster(course):# two spaces ver altta
 
 def print_schedule(student):
     #!!!!!! bmkdan credit miktarı alıncak
-    catalog = catalog_dict()
-    students = students_dict()
+    catalog = part_a.catalog_dict()
+    students = part_a.students_dict()
     lessons = schedules.get(studentID)
     total_credit = 0
     for lesson in lessons:
