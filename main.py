@@ -39,7 +39,6 @@ with open(sys.argv[3]) as c:
         checklist=line.split()
         check=checklist[0]
         student=checklist[1]
-        print(checklist)
         if check=="ADD":
             course=checklist[2]
             if add_check(student,course)=="OK":
@@ -57,8 +56,8 @@ with open(sys.argv[3]) as c:
             else:
                 print(drop_check(student,course))
         elif check=="ROSTER":
-            if metehan.checkcourse(course):
-               metehan.print_roster(course)
+            if metehan.checkcourse(student):
+               metehan.print_roster(student)
             else:
                 print("REJECT UNKNOWN_SECTION")
         elif check=="SCHEDULE":
