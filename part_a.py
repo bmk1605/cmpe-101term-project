@@ -1,6 +1,7 @@
+import sys
 
 def catalog_dict():
-    with open ("catalog.txt") as f:
+    with open(sys.argv[1]) as f:
         catalog_lines = f.read().splitlines()
                 
     catalog = {} #keyleri "ders section adları", valueleri
@@ -17,7 +18,7 @@ def catalog_dict():
     return catalog
 
 def students_dict():    
-    with open ("students.txt") as f:
+    with open(sys.argv[2]) as f:
         students_lines = f.read().splitlines()
  
     students = {} #keyleri "student id'ler" (int değil STR!!) valueleri sırasıyla
@@ -67,7 +68,7 @@ def completed(studentID,lecture): ###STUDENTID'Yİ TIRNAK İÇERİSİNDE
             break
         count +=1
     lecture = lecture[:count]
-    completed_courses = k[0]
+    completed_courses = k[0].split(",")
     if lecture in completed_courses:
         return False
     return True   
